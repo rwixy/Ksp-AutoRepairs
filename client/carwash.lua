@@ -156,20 +156,6 @@ RegisterNUICallback('repairCar', function(data, cb)
     cb('ok')
 end)
 
-
-RegisterNUICallback('repairCar', function(data, cb)
-    SetNuiFocus(false, false)
-    local ped = PlayerPedId()
-    local veh = GetVehiclePedIsIn(ped, false)
-    if veh ~= 0 then
-        TriggerServerEvent('Ksp-AutoRepairs:server:repairCar')
-    else
-        QBCore.Functions.Notify('You are not in a vehicle', 'error')
-    end
-    closeCarWashMenu()
-    cb('ok')
-end)
-
 RegisterNUICallback('closeMenu', function(data, cb)
     closeCarWashMenu()
     cb('ok')
